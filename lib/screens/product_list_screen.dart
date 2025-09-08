@@ -72,187 +72,393 @@ class _ProductListScreenState extends State<ProductListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Danh sách sản phẩm'),
-        backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,
-        actions: [
-          if (_totalItems > 0)
-            Stack(
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.shopping_cart),
-                  onPressed: _proceedToPayment,
-                ),
-                Positioned(
-                  right: 6,
-                  top: 6,
-                  child: Container(
-                    padding: const EdgeInsets.all(2),
-                    decoration: BoxDecoration(
-                      color: Colors.red,
-                      borderRadius: BorderRadius.circular(10),
+      // extendBodyBehindAppBar: true,
+      // appBar: AppBar(
+      //   title: const Text('Danh sách sản phẩm'),
+      //   backgroundColor: Colors.blue,
+      //   foregroundColor: Colors.white,
+      //   actions: [
+      //     if (_totalItems > 0)
+      //       Stack(
+      //         children: [
+      //           IconButton(
+      //             icon: const Icon(Icons.shopping_cart),
+      //             onPressed: _proceedToPayment,
+      //           ),
+      //           Positioned(
+      //             right: 6,
+      //             top: 6,
+      //             child: Container(
+      //               padding: const EdgeInsets.all(2),
+      //               decoration: BoxDecoration(
+      //                 color: Colors.red,
+      //                 borderRadius: BorderRadius.circular(10),
+      //               ),
+      //               constraints: const BoxConstraints(
+      //                 minWidth: 16,
+      //                 minHeight: 16,
+      //               ),
+      //               child: Text(
+      //                 '$_totalItems',
+      //                 style: const TextStyle(
+      //                   color: Colors.white,
+      //                   fontSize: 12,
+      //                   fontWeight: FontWeight.bold,
+      //                 ),
+      //                 textAlign: TextAlign.center,
+      //               ),
+      //             ),
+      //           ),
+      //         ],
+      //       ),
+      //   ],
+      // ),
+      // body: Column(
+      //   children: [
+      //     if (_cart.isNotEmpty)
+      //       Container(
+      //         width: double.infinity,
+      //         padding: const EdgeInsets.all(16),
+      //         color: Colors.blue.shade50,
+      //         child: Column(
+      //           children: [
+      //             Text(
+      //               'Tổng cộng: ${_totalAmount.toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},')} VND',
+      //               style: const TextStyle(
+      //                 fontSize: 18,
+      //                 fontWeight: FontWeight.bold,
+      //                 color: Colors.blue,
+      //               ),
+      //             ),
+      //             const SizedBox(height: 8),
+      //             ElevatedButton.icon(
+      //               onPressed: _proceedToPayment,
+      //               icon: const Icon(Icons.payment),
+      //               label: const Text('Thanh toán'),
+      //               style: ElevatedButton.styleFrom(
+      //                 backgroundColor: Colors.green,
+      //                 foregroundColor: Colors.white,
+      //                 minimumSize: const Size(200, 45),
+      //               ),
+      //             ),
+      //           ],
+      //         ),
+      //       ),
+      //     Expanded(
+      //       child: ListView.builder(
+      //         padding: const EdgeInsets.all(16),
+      //         itemCount: ProductData.products.length,
+      //         itemBuilder: (context, index) {
+      //           final product = ProductData.products[index];
+      //           final quantity = _cart[product.id] ?? 0;
+
+      //           return Card(
+      //             margin: const EdgeInsets.only(bottom: 16),
+      //             elevation: 1,
+      //             child: Padding(
+      //               padding: const EdgeInsets.all(16),
+      //               child: Row(
+      //                 children: [
+      //                   // Icon sản phẩm
+      //                   Container(
+      //                     width: 60,
+      //                     height: 60,
+      //                     decoration: BoxDecoration(
+      //                       color: Colors.grey.shade100,
+      //                       borderRadius: BorderRadius.circular(8),
+      //                     ),
+      //                     child: Center(
+      //                       child: Text(
+      //                         product.imageUrl,
+      //                         style: const TextStyle(fontSize: 30),
+      //                       ),
+      //                     ),
+      //                   ),
+      //                   const SizedBox(width: 16),
+      //                   // Thông tin sản phẩm
+      //                   Expanded(
+      //                     child: Column(
+      //                       crossAxisAlignment: CrossAxisAlignment.start,
+      //                       children: [
+      //                         Text(
+      //                           product.name,
+      //                           style: const TextStyle(
+      //                             fontSize: 18,
+      //                             fontWeight: FontWeight.bold,
+      //                           ),
+      //                         ),
+      //                         const SizedBox(height: 4),
+      //                         Text(
+      //                           product.description,
+      //                           style: TextStyle(
+      //                             fontSize: 14,
+      //                             color: Colors.grey.shade600,
+      //                           ),
+      //                         ),
+      //                         const SizedBox(height: 8),
+      //                         Text(
+      //                           product.formattedPrice,
+      //                           style: const TextStyle(
+      //                             fontSize: 16,
+      //                             fontWeight: FontWeight.bold,
+      //                             color: Colors.green,
+      //                           ),
+      //                         ),
+      //                       ],
+      //                     ),
+      //                   ),
+      //                   // Nút thêm/bớt
+      //                   Column(
+      //                     children: [
+      //                       if (quantity > 0) ...[
+      //                         Row(
+      //                           mainAxisSize: MainAxisSize.min,
+      //                           children: [
+      //                             IconButton(
+      //                               onPressed: () => _removeFromCart(product),
+      //                               icon: const Icon(
+      //                                 Icons.remove_circle_outline,
+      //                               ),
+      //                               color: Colors.red,
+      //                             ),
+      //                             Text(
+      //                               '$quantity',
+      //                               style: const TextStyle(
+      //                                 fontSize: 16,
+      //                                 fontWeight: FontWeight.bold,
+      //                               ),
+      //                             ),
+      //                             IconButton(
+      //                               onPressed: () => _addToCart(product),
+      //                               icon: const Icon(Icons.add_circle_outline),
+      //                               color: Colors.green,
+      //                             ),
+      //                           ],
+      //                         ),
+      //                       ] else ...[
+      //                         ElevatedButton.icon(
+      //                           onPressed: () => _addToCart(product),
+      //                           icon: const Icon(
+      //                             Icons.add_shopping_cart,
+      //                             size: 18,
+      //                           ),
+      //                           label: const Text('Thêm'),
+      //                           style: ElevatedButton.styleFrom(
+      //                             backgroundColor: Colors.blue,
+      //                             foregroundColor: Colors.white,
+      //                             minimumSize: const Size(80, 36),
+      //                           ),
+      //                         ),
+      //                       ],
+      //                     ],
+      //                   ),
+      //                 ],
+      //               ),
+      //             ),
+      //           );
+      //         },
+      //       ),
+      //     ),
+      //   ],
+      // ),
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            title: const Text('Danh sách sản phẩm'),
+            backgroundColor: Colors.blue,
+            foregroundColor: Colors.white,
+            actions: [
+              if (_totalItems > 0)
+                Stack(
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.shopping_cart),
+                      onPressed: _proceedToPayment,
                     ),
-                    constraints: const BoxConstraints(
-                      minWidth: 16,
-                      minHeight: 16,
-                    ),
-                    child: Text(
-                      '$_totalItems',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
+                    Positioned(
+                      right: 6,
+                      top: 6,
+                      child: Container(
+                        padding: const EdgeInsets.all(2),
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        constraints: const BoxConstraints(
+                          minWidth: 16,
+                          minHeight: 16,
+                        ),
+                        child: Text(
+                          '$_totalItems',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
                       ),
-                      textAlign: TextAlign.center,
                     ),
-                  ),
+                  ],
                 ),
-              ],
-            ),
-        ],
-      ),
-      body: Column(
-        children: [
-          if (_cart.isNotEmpty)
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              color: Colors.blue.shade50,
-              child: Column(
+            ],
+          ),
+          SliverList(
+            delegate: SliverChildListDelegate([
+              Column(
                 children: [
-                  Text(
-                    'Tổng cộng: ${_totalAmount.toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},')} VND',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.blue,
+                  if (_cart.isNotEmpty)
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(16),
+                      color: Colors.blue.shade50,
+                      child: Column(
+                        children: [
+                          Text(
+                            'Tổng cộng: ${_totalAmount.toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},')} VND',
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.blue,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          ElevatedButton.icon(
+                            onPressed: _proceedToPayment,
+                            icon: const Icon(Icons.payment),
+                            label: const Text('Thanh toán'),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.green,
+                              foregroundColor: Colors.white,
+                              minimumSize: const Size(200, 45),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  ElevatedButton.icon(
-                    onPressed: _proceedToPayment,
-                    icon: const Icon(Icons.payment),
-                    label: const Text('Thanh toán'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green,
-                      foregroundColor: Colors.white,
-                      minimumSize: const Size(200, 45),
-                    ),
+                  ListView.builder(
+                    shrinkWrap: true, // Add this line
+                    physics: const NeverScrollableScrollPhysics(), // Add this line
+                    padding: const EdgeInsets.all(16),
+                    itemCount: ProductData.products.length,
+                    itemBuilder: (context, index) {
+                      final product = ProductData.products[index];
+                      final quantity = _cart[product.id] ?? 0;
+
+                      return Card(
+                        margin: const EdgeInsets.only(bottom: 16),
+                        elevation: 1,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Row(
+                            children: [
+                              // Icon sản phẩm
+                              Container(
+                                width: 60,
+                                height: 60,
+                                decoration: BoxDecoration(
+                                  color: Colors.grey.shade100,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    product.imageUrl,
+                                    style: const TextStyle(fontSize: 30),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              // Thông tin sản phẩm
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      product.name,
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      product.description,
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        color: Colors.grey.shade600,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      product.formattedPrice,
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.green,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              // Nút thêm/bớt
+                              Column(
+                                children: [
+                                  if (quantity > 0) ...[
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        IconButton(
+                                          onPressed: () =>
+                                              _removeFromCart(product),
+                                          icon: const Icon(
+                                            Icons.remove_circle_outline,
+                                          ),
+                                          color: Colors.red,
+                                        ),
+                                        Text(
+                                          '$quantity',
+                                          style: const TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        IconButton(
+                                          onPressed: () =>
+                                              _addToCart(product),
+                                          icon: const Icon(
+                                            Icons.add_circle_outline,
+                                          ),
+                                          color: Colors.green,
+                                        ),
+                                      ],
+                                    ),
+                                  ] else ...[
+                                    ElevatedButton.icon(
+                                      onPressed: () => _addToCart(product),
+                                      icon: const Icon(
+                                        Icons.add_shopping_cart,
+                                        size: 18,
+                                      ),
+                                      label: const Text('Thêm'),
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.blue,
+                                        foregroundColor: Colors.white,
+                                        minimumSize: const Size(80, 36),
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),
-            ),
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: ProductData.products.length,
-              itemBuilder: (context, index) {
-                final product = ProductData.products[index];
-                final quantity = _cart[product.id] ?? 0;
-
-                return Card(
-                  margin: const EdgeInsets.only(bottom: 16),
-                  elevation: 1,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Row(
-                      children: [
-                        // Icon sản phẩm
-                        Container(
-                          width: 60,
-                          height: 60,
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade100,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Center(
-                            child: Text(
-                              product.imageUrl,
-                              style: const TextStyle(fontSize: 30),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        // Thông tin sản phẩm
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                product.name,
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                product.description,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: Colors.grey.shade600,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                product.formattedPrice,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.green,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        // Nút thêm/bớt
-                        Column(
-                          children: [
-                            if (quantity > 0) ...[
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  IconButton(
-                                    onPressed: () => _removeFromCart(product),
-                                    icon: const Icon(Icons.remove_circle_outline),
-                                    color: Colors.red,
-                                  ),
-                                  Text(
-                                    '$quantity',
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  IconButton(
-                                    onPressed: () => _addToCart(product),
-                                    icon: const Icon(Icons.add_circle_outline),
-                                    color: Colors.green,
-                                  ),
-                                ],
-                              ),
-                            ] else ...[
-                              ElevatedButton.icon(
-                                onPressed: () => _addToCart(product),
-                                icon: const Icon(Icons.add_shopping_cart, size: 18),
-                                label: const Text('Thêm'),
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.blue,
-                                  foregroundColor: Colors.white,
-                                  minimumSize: const Size(80, 36),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                        
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
+            ]),
           ),
         ],
       ),
